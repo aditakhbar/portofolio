@@ -1,0 +1,49 @@
+---
+import { site, about, contact } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section id="hero" class="flex min-h-screen items-end px-6 pt-24 pb-20 sm:items-center">
+	<div class="mx-auto w-full max-w-5xl">
+		<div class="grid gap-10 sm:grid-cols-[auto_1fr] sm:items-end sm:gap-8">
+			<p class="font-serif text-2xl text-[var(--color-text-muted)] italic">Hai, saya</p>
+
+			<h1 class="font-serif text-5xl leading-[1.05] font-medium tracking-tight text-balance sm:text-7xl">
+				{site.name}
+			</h1>
+		</div>
+
+		<div class="mt-8 max-w-2xl border-l-2 border-[var(--color-accent)] pl-5 sm:mt-10 sm:pl-6">
+			<p class="text-lg font-medium sm:text-xl">{site.role}{site.location ? ` · ${site.location}` : ''}</p>
+			<p class="mt-3 text-base text-[var(--color-text-muted)] sm:text-lg">{site.tagline}</p>
+		</div>
+
+		<div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm font-medium sm:mt-12">
+			<a href="#projects" class="border-b border-[var(--color-text)] pb-0.5 transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]">
+				Lihat proyek saya
+			</a>
+			<a href="#contact" class="border-b border-transparent pb-0.5 text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]">
+				Hubungi saya
+			</a>
+			<a href={about.resumeUrl} download class="border-b border-transparent pb-0.5 text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]">
+				Unduh CV
+			</a>
+		</div>
+
+		<div class="mt-14 flex items-center gap-5 sm:mt-16">
+			{
+				contact.socials.map((s) => (
+					<a
+						href={s.url}
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label={s.label}
+						class="text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-accent)]"
+					>
+						<Icon name={s.icon} class="h-[18px] w-[18px]" />
+					</a>
+				))
+			}
+		</div>
+	</div>
+</section>

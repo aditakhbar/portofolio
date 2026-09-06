@@ -1,0 +1,25 @@
+---
+import { about } from '../data/site';
+---
+
+<section id="about" class="border-t border-[var(--color-border)] px-6 py-20 sm:py-24">
+	<div class="mx-auto grid max-w-5xl gap-10 md:grid-cols-[1.4fr_1fr] md:gap-16">
+		<div>
+			<h2 class="font-serif text-3xl font-medium sm:text-4xl">Tentang saya</h2>
+			<div class="mt-6 space-y-4 text-base leading-relaxed text-[var(--color-text-muted)] sm:text-lg">
+				{about.paragraphs.map((p) => <p>{p}</p>)}
+			</div>
+		</div>
+
+		<dl class="grid grid-cols-2 gap-x-6 gap-y-6 self-start border-t border-[var(--color-border)] pt-6 md:grid-cols-1 md:border-t-0 md:pt-0">
+			{
+				about.facts.map((fact, i) => (
+					<div class={i > 0 ? 'md:border-t md:border-[var(--color-border)] md:pt-5' : ''}>
+						<dt class="text-xs text-[var(--color-text-muted)]">{fact.label}</dt>
+						<dd class="mt-1 font-serif text-lg">{fact.value}</dd>
+					</div>
+				))
+			}
+		</dl>
+	</div>
+</section>

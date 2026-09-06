@@ -1,0 +1,38 @@
+---
+import { education, learning } from '../data/site';
+import type { TimelineItem } from '../data/site';
+
+// Kolom "Belajar Mandiri" hanya muncul kalau ada isinya — hapus array `learning` di site.ts
+// kalau kamu belum punya kursus/sertifikasi untuk ditampilkan.
+const sections: { label: string; items: TimelineItem[] }[] = [
+	{ label: 'Pendidikan', items: education },
+	{ label: 'Belajar Mandiri & Sertifikasi', items: learning },
+].filter((section) => section.items.length > 0);
+---
+
+<section id="education" class="border-t border-[var(--color-border)] px-6 py-20 sm:py-24">
+	<div class="mx-auto max-w-5xl">
+		<h2 class="font-serif text-3xl font-medium sm:text-4xl">Pendidikan &amp; pembelajaran</h2>
+
+		<div class="mt-10 grid gap-12 md:grid-cols-2">
+			{
+				sections.map((section) => (
+					<div>
+						<h3 class="mb-6 text-sm text-[var(--color-text-muted)]">{section.label}</h3>
+						<ol class="space-y-7">
+							{section.items.map((item) => (
+								<li class="border-l-2 border-[var(--color-border)] py-0.5 pl-5">
+									<p class="font-serif text-lg">{item.title}</p>
+									<p class="text-sm text-[var(--color-text-muted)]">
+										{item.place} · {item.period}
+									</p>
+									<p class="mt-2 text-sm text-[var(--color-text-muted)]">{item.description}</p>
+								</li>
+							))}
+						</ol>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>
