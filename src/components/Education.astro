@@ -2,8 +2,6 @@
 import { education, learning } from '../data/site';
 import type { TimelineItem } from '../data/site';
 
-// Kolom "Belajar Mandiri" hanya muncul kalau ada isinya — hapus array `learning` di site.ts
-// kalau kamu belum punya kursus/sertifikasi untuk ditampilkan.
 const sections: { label: string; items: TimelineItem[] }[] = [
 	{ label: 'Pendidikan', items: education },
 	{ label: 'Belajar Mandiri & Sertifikasi', items: learning },
@@ -14,17 +12,18 @@ const sections: { label: string; items: TimelineItem[] }[] = [
 	<div class="mx-auto max-w-5xl">
 		<h2 class="font-serif text-3xl font-medium sm:text-4xl">Pendidikan &amp; pembelajaran</h2>
 
-		<div class="mt-10 grid gap-12 md:grid-cols-2">
+		<div class="mt-10 grid gap-12 md:grid-cols-[3fr_2fr]">
 			{
 				sections.map((section) => (
 					<div>
-						<h3 class="mb-6 text-sm text-[var(--color-text-muted)]">{section.label}</h3>
+						<h3 class="mb-6 text-xs font-medium tracking-wide text-[var(--color-text-muted)] uppercase">{section.label}</h3>
 						<ol class="space-y-7">
 							{section.items.map((item) => (
-								<li class="border-l-2 border-[var(--color-border)] py-0.5 pl-5">
+								<li class="relative border-l-2 border-[var(--color-border)] py-0.5 pl-6 before:absolute before:top-1.5 before:left-[-5px] before:h-2 before:w-2 before:rounded-full before:bg-[var(--color-accent)]">
 									<p class="font-serif text-lg">{item.title}</p>
 									<p class="text-sm text-[var(--color-text-muted)]">
-										{item.place} · {item.period}
+										{item.place}
+										<span class="ml-2 font-mono text-xs">{item.period}</span>
 									</p>
 									<p class="mt-2 text-sm text-[var(--color-text-muted)]">{item.description}</p>
 								</li>

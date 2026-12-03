@@ -5,20 +5,19 @@
 // ============================================================================
 
 export const site = {
-	// TODO: nama lengkap kamu
-	name: 'Nama Lengkap Kamu',
+	name: 'Adit Akhbar',
 	// TODO: gelar/peran profesional. Karena stack utama kamu Laravel & PHP, judul yang spesifik
 	// ("Junior Laravel Developer") lebih menjual daripada "Web Developer" generik — recruiter yang
 	// cari Laravel developer gampang cocokkan kamu. Ganti kalau nanti fokusnya berubah.
-	role: 'Junior Laravel Developer',
+	role: 'Web Developer',
 	// TODO: satu kalimat tagline yang muncul di hero — tulis dengan gaya bicaramu sendiri.
 	tagline: 'Lulusan SMK RPL yang terbiasa membangun aplikasi web dengan PHP dan Laravel dari nol sampai jalan.',
 	// TODO: lokasi (opsional, boleh dikosongkan jadi '')
 	location: 'Indonesia',
 	// TODO: dipakai untuk <title>, meta description, dan Open Graph
 	seo: {
-		title: 'Nama Lengkap Kamu — Junior Laravel Developer',
-		description: 'Portofolio Nama Lengkap Kamu, lulusan SMK RPL dengan fokus PHP & Laravel. Lihat proyek dan cara menghubungi.',
+		title: 'Adit Akhbar — Web Developer',
+		description: 'Portofolio Adit Akhbar, lulusan SMK RPL dengan fokus PHP & Laravel. Lihat proyek dan cara menghubungi.',
 	},
 } as const;
 
@@ -26,18 +25,15 @@ export const about = {
 	// TODO: ganti dengan foto asli kamu, taruh file-nya di src/assets/ lalu import
 	photo: null as string | null,
 	paragraphs: [
-		// TODO: ceritakan latar belakang kamu dengan bahasa sendiri (2-4 paragraf pendek).
-		// Hindari kalimat generik ala company profile — ceritakan hal spesifik: kenapa mulai belajar coding,
-		// proyek yang paling berkesan, atau hal kecil yang bikin kamu beda dari developer lain.
-		'Ceritakan di sini bagaimana kamu mulai belajar coding — misalnya proyek pertama yang bikin ketagihan, atau masalah nyata yang akhirnya kamu selesaikan sendiri.',
-		'Tambahkan satu-dua kalimat tentang cara kerja kamu sehari-hari: tools favorit, hal yang paling kamu perhatikan saat ngoding, atau apa yang sedang kamu pelajari sekarang.',
+		'Saya Adit Akhbar, siswa jurusan Rekayasa Perangkat Lunak (RPL) di SMKN 2 Guguak yang fokus mendalami pengembangan web dengan PHP dan Laravel. Saya mulai tertarik dengan pemrograman saat mencoba membangun sistem untuk kebutuhan sekolah sendiri, seperti aplikasi konseling siswa dan e-voting OSIS.',
+		'Dalam mengerjakan proyek, saya terbiasa merapikan struktur database, membuat alur CRUD dan autentikasi yang jelas, serta menjaga tampilan tetap ringan dan mudah digunakan. Saat ini saya terus mengasah kemampuan backend Laravel dan frontend modern untuk siap terjun ke dunia kerja maupun magang.',
 	],
 	// TODO: fakta singkat yang ditampilkan sebagai list di sisi About.
 	// Belum punya pengalaman kerja itu tidak masalah — tampilkan status & kesiapan kamu apa adanya,
 	// jangan mengarang angka pengalaman/jumlah proyek yang tidak benar.
 	facts: [
 		{ label: 'Status', value: 'Fresh graduate SMK RPL' },
-		{ label: 'Proyek dibuat', value: '3+' },
+		{ label: 'Proyek dibuat', value: '2 aplikasi Laravel' },
 		{ label: 'Berbasis di', value: 'Indonesia' },
 		{ label: 'Ketersediaan', value: 'Terbuka untuk magang & pekerjaan pertama' },
 	],
@@ -58,7 +54,7 @@ export const skills: SkillGroup[] = [
 	},
 	{
 		category: 'Framework',
-		items: ['Laravel', 'Blade'],
+		items: ['Laravel', 'Blade', 'Filament'],
 	},
 	{
 		category: 'Database',
@@ -79,30 +75,23 @@ export type Project = {
 	featured?: boolean;
 };
 
-// TODO: ganti dengan proyek asli kamu — boleh tugas sekolah, proyek belajar mandiri, atau proyek
-// iseng yang kamu selesaikan sendiri. Yang penting nyata dan bisa kamu jelaskan kalau ditanya saat interview.
+// Diambil dari repo asli di github.com/fyntrastack — cek lagi deskripsinya, dan isi demoUrl
+// kalau proyeknya sudah pernah di-hosting (mis. di hosting sekolah / Railway / Hostinger).
 export const projects: Project[] = [
 	{
-		title: 'Nama Proyek Satu',
+		title: 'Sistem Bimbingan Konseling Online',
 		description:
-			'Deskripsi singkat proyek: masalah yang diselesaikan, fitur utama (mis. CRUD, login, dashboard), dan apa yang kamu pelajari darinya.',
-		tags: ['Laravel', 'PHP', 'MySQL'],
-		demoUrl: 'https://contoh-demo.com',
-		repoUrl: 'https://github.com/username/repo',
+			'Platform BK sekolah berbasis web: siswa bisa mengajukan sesi konseling, live chat dengan konselor, dan membaca artikel. Sisi admin dibangun dengan Filament untuk mengatur hak akses per peran, mencatat pelanggaran, mencetak surat panggilan ke PDF, dan melacak seluruh aktivitas lewat activity log.',
+		tags: ['Laravel', 'Filament', 'Spatie Permission', 'MySQL'],
+		repoUrl: 'https://github.com/aditakhbar/konseling',
 		featured: true,
 	},
 	{
-		title: 'Nama Proyek Dua',
+		title: 'E-Voting OSIS',
 		description:
-			'Deskripsi singkat proyek kedua. Jelaskan peran kamu dan bagian tersulit yang berhasil kamu selesaikan.',
-		tags: ['Laravel', 'Blade', 'MySQL'],
-		repoUrl: 'https://github.com/username/repo',
-	},
-	{
-		title: 'Nama Proyek Tiga',
-		description: 'Deskripsi singkat proyek ketiga, misalnya sistem sederhana pakai PHP native.',
-		tags: ['PHP', 'MySQL'],
-		demoUrl: 'https://contoh-demo.com',
+			'Aplikasi pemilihan ketua OSIS berbasis web. Siswa login lalu memilih kandidat secara online, dan hasil suara otomatis tampil begitu masa pemilihan ditutup. Panel admin memakai Filament untuk mengelola data pemilihan, kandidat, kelas, dan siswa.',
+		tags: ['Laravel', 'Filament', 'MySQL'],
+		repoUrl: 'https://github.com/aditakhbar/evoting-osis',
 	},
 ];
 
@@ -116,10 +105,10 @@ export type TimelineItem = {
 // TODO: isi riwayat pendidikan kamu
 export const education: TimelineItem[] = [
 	{
-		period: '2022 — 2025',
+		period: '2024 — Sekarang',
 		title: 'SMK — Rekayasa Perangkat Lunak (RPL)',
-		place: 'Nama SMK Kamu',
-		description: 'Ceritakan mapel/keahlian yang paling kamu kuasai, tugas akhir/proyek kelas, atau nilai kejuruan.',
+		place: 'SMKN 2 Guguak',
+		description: 'Fokus pada pengembangan web menggunakan PHP, Laravel, dan dasar-dasar basis data serta pemrograman aplikasi.',
 	},
 ];
 
@@ -144,11 +133,10 @@ export type SocialLink = {
 };
 
 export const contact = {
-	// TODO: ganti dengan email asli kamu yang ingin ditampilkan publik
-	email: 'email@kamu.com',
+	email: 'aditakhbar01@gmail.com',
 	// TODO: lengkapi/hapus tautan sosial sesuai kebutuhan
 	socials: [
-		{ label: 'GitHub', url: 'https://github.com/username', icon: 'github' },
+		{ label: 'GitHub', url: 'https://github.com/aditakhbar', icon: 'github' },
 		{ label: 'LinkedIn', url: 'https://linkedin.com/in/username', icon: 'linkedin' },
 		{ label: 'Instagram', url: 'https://instagram.com/username', icon: 'instagram' },
 	] satisfies SocialLink[],

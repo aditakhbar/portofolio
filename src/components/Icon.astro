@@ -3,9 +3,10 @@
 interface Props {
 	name: 'github' | 'linkedin' | 'instagram' | 'x' | 'email' | 'sun' | 'menu' | 'close' | 'external' | 'moon';
 	class?: string;
+	id?: string;
 }
 
-const { name, class: className = 'h-5 w-5' } = Astro.props;
+const { name, class: className = 'h-5 w-5', id } = Astro.props;
 ---
 
 {
@@ -61,14 +62,14 @@ const { name, class: className = 'h-5 w-5' } = Astro.props;
 }
 {
 	name === 'menu' && (
-		<svg viewBox="0 0 24 24" class={className} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+		<svg id={id} viewBox="0 0 24 24" class={className} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
 			<path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17" />
 		</svg>
 	)
 }
 {
 	name === 'close' && (
-		<svg viewBox="0 0 24 24" class={className} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+		<svg id={id} viewBox="0 0 24 24" class={className} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
 			<path d="M5 5l14 14M19 5 5 19" />
 		</svg>
 	)

@@ -11,12 +11,12 @@ import { about } from '../data/site';
 			</div>
 		</div>
 
-		<dl class="grid grid-cols-2 gap-x-6 gap-y-6 self-start border-t border-[var(--color-border)] pt-6 md:grid-cols-1 md:border-t-0 md:pt-0">
+		<dl class="grid grid-cols-2 gap-4 self-start md:grid-cols-1">
 			{
-				about.facts.map((fact, i) => (
-					<div class={i > 0 ? 'md:border-t md:border-[var(--color-border)] md:pt-5' : ''}>
-						<dt class="text-xs text-[var(--color-text-muted)]">{fact.label}</dt>
-						<dd class="mt-1 font-serif text-lg">{fact.value}</dd>
+				about.facts.map((fact) => (
+					<div class="rounded-2xl border border-[var(--color-border)] px-5 py-4 transition-colors hover:border-[var(--color-accent)]">
+						<dt class="text-xs tracking-wide text-[var(--color-text-muted)] uppercase">{fact.label}</dt>
+						<dd class="mt-1.5 font-serif text-lg">{fact.value}</dd>
 					</div>
 				))
 			}

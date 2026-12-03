@@ -9,11 +9,15 @@ import { skills } from '../data/site';
 		<div class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
 			{
 				skills.map((group) => (
-					<div class="border-t border-[var(--color-border)] pt-4">
-						<h3 class="text-sm text-[var(--color-text-muted)]">{group.category}</h3>
-						<p class="mt-2 font-serif text-lg leading-relaxed">
-							{group.items.join(' · ')}
-						</p>
+					<div class="border-t border-[var(--color-border)] pt-5">
+						<h3 class="text-xs font-medium tracking-wide text-[var(--color-text-muted)] uppercase">{group.category}</h3>
+						<ul class="mt-4 flex flex-wrap gap-2.5">
+							{group.items.map((item) => (
+								<li class="rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-3.5 py-1.5 text-sm transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]">
+									{item}
+								</li>
+							))}
+						</ul>
 					</div>
 				))
 			}
