@@ -102,6 +102,7 @@ export const projects: Project[] = [
 		description:
 			'A responsive, fast-loading personal portfolio built with Astro and Tailwind CSS, featuring dark/light theme switching and clean section navigation.',
 		tags: ['Astro', 'Tailwind CSS', 'TypeScript'],
+		repoUrl: 'https://github.com/aditakhbar/portofolio',
 	},
 ];
 
