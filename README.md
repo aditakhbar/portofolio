@@ -1,46 +1,55 @@
-# Astro Starter Kit: Basics
+# Adit Akhbar — Portfolio Website
 
-```sh
-npm create astro@latest -- --template basics
-```
+Personal portfolio website for **Adit Akhbar**, a Software Engineering (RPL) student and Web Developer focused on PHP & Laravel.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Tech Stack
 
-## 🚀 Project Structure
+- **Framework:** Astro
+- **Styling:** Tailwind CSS
+- **Language:** TypeScript
 
-Inside of your Astro project, you'll see the following folders and files:
+## Features
+
+- Responsive layout for desktop and mobile
+- Dark / Light theme toggle
+- Centralized content configuration in `src/data/site.ts`
+- Sections: Hero, About, Skills, Projects, Education & Certifications, and Contact
+
+## Project Structure
 
 ```text
 /
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
+├── public/              # Static assets (favicon, cv.pdf)
+├── src/
+│   ├── components/      # UI sections (Hero, About, Skills, Projects, Education, Contact)
+│   ├── data/
+│   │   └── site.ts      # Portfolio content & metadata
+│   ├── layouts/
+│   │   └── Layout.astro # Base HTML layout & theme script
+│   ├── pages/
+│   │   └── index.astro  # Main landing page
+│   └── styles/
+│       └── global.css   # Tailwind CSS & custom theme variables
 └── package.json
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Local Development
 
-## 🧞 Commands
+```sh
+npm install
+npm run dev
+```
 
-All commands are run from the root of the project, from a terminal:
+Open `http://localhost:4321` in your browser.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Build
 
-## 👀 Want to learn more?
+```sh
+npm run build
+npm run preview
+```
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Contact
+
+- **Email:** aditakhbar01@gmail.com
+- **GitHub:** [github.com/aditakhbar](https://github.com/aditakhbar)
