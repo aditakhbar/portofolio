@@ -3,14 +3,14 @@ import { education, learning } from '../data/site';
 import type { TimelineItem } from '../data/site';
 
 const sections: { label: string; items: TimelineItem[] }[] = [
-	{ label: 'Pendidikan', items: education },
-	{ label: 'Belajar Mandiri & Sertifikasi', items: learning },
+	{ label: 'Education', items: education },
+	{ label: 'Self-Learning & Certifications', items: learning },
 ].filter((section) => section.items.length > 0);
 ---
 
 <section id="education" class="border-t border-[var(--color-border)] px-6 py-20 sm:py-24">
 	<div class="mx-auto max-w-5xl">
-		<h2 class="font-serif text-3xl font-medium sm:text-4xl">Pendidikan &amp; pembelajaran</h2>
+		<h2 class="font-serif text-3xl font-medium sm:text-4xl">Education &amp; learning</h2>
 
 		<div class="mt-10 grid gap-12 md:grid-cols-[3fr_2fr]">
 			{
@@ -26,6 +26,21 @@ const sections: { label: string; items: TimelineItem[] }[] = [
 										<span class="ml-2 font-mono text-xs">{item.period}</span>
 									</p>
 									<p class="mt-2 text-sm text-[var(--color-text-muted)]">{item.description}</p>
+									{item.image && (
+										<a
+											href={item.image}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="mt-4 block overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] transition-transform hover:scale-[1.01]"
+										>
+											<img
+												src={item.image}
+												alt={`Certificate ${item.title}`}
+												loading="lazy"
+												class="h-auto w-full object-cover"
+											/>
+										</a>
+									)}
 								</li>
 							))}
 						</ol>

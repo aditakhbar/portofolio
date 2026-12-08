@@ -3,10 +3,10 @@ import { site, about, contact } from '../data/site';
 import Icon from './Icon.astro';
 ---
 
-<section id="hero" class="flex min-h-screen items-end px-6 pt-24 pb-20 sm:items-center">
+<section id="hero" class="flex min-h-[75vh] items-end px-6 pt-24 pb-16 sm:items-center">
 	<div class="mx-auto w-full max-w-5xl">
 		<div class="grid gap-10 sm:grid-cols-[auto_1fr] sm:items-end sm:gap-8">
-			<p class="font-serif text-2xl text-[var(--color-text-muted)] italic">Hai, saya</p>
+			<p class="font-serif text-2xl text-[var(--color-text-muted)] italic">Hi, I'm</p>
 
 			<h1 class="font-serif text-5xl leading-[1.05] font-medium tracking-tight text-balance sm:text-7xl">
 				{site.name}
@@ -23,14 +23,14 @@ import Icon from './Icon.astro';
 				href="#projects"
 				class="inline-flex items-center gap-2 rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-medium text-[var(--color-bg)] transition-opacity hover:opacity-90"
 			>
-				Lihat proyek saya &rarr;
+				View my projects &rarr;
 			</a>
 			<a
 				href={about.resumeUrl}
 				download
 				class="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] px-6 py-3 text-sm font-medium transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
 			>
-				Unduh CV
+				Download CV
 			</a>
 		</div>
 
@@ -49,7 +49,7 @@ import Icon from './Icon.astro';
 				))
 			}
 			<span class="text-[var(--color-border)]">|</span>
-			<a href="#contact" class="transition-colors hover:text-[var(--color-accent)]">Hubungi saya</a>
+			<a href="#contact" class="transition-colors hover:text-[var(--color-accent)]">Contact me</a>
 		</div>
 	</div>
 </section>

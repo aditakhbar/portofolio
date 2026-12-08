@@ -11,13 +11,13 @@ export const site = {
 	// cari Laravel developer gampang cocokkan kamu. Ganti kalau nanti fokusnya berubah.
 	role: 'Web Developer',
 	// TODO: satu kalimat tagline yang muncul di hero — tulis dengan gaya bicaramu sendiri.
-	tagline: 'Lulusan SMK RPL yang terbiasa membangun aplikasi web dengan PHP dan Laravel dari nol sampai jalan.',
+	tagline: 'Software Engineering student building clean, reliable web applications with PHP and Laravel from scratch.',
 	// TODO: lokasi (opsional, boleh dikosongkan jadi '')
 	location: 'Indonesia',
 	// TODO: dipakai untuk <title>, meta description, dan Open Graph
 	seo: {
 		title: 'Adit Akhbar — Web Developer',
-		description: 'Portofolio Adit Akhbar, lulusan SMK RPL dengan fokus PHP & Laravel. Lihat proyek dan cara menghubungi.',
+		description: 'Portfolio of Adit Akhbar, a Software Engineering student focused on PHP & Laravel. View projects and get in touch.',
 	},
 } as const;
 
@@ -25,17 +25,17 @@ export const about = {
 	// TODO: ganti dengan foto asli kamu, taruh file-nya di src/assets/ lalu import
 	photo: null as string | null,
 	paragraphs: [
-		'Saya Adit Akhbar, siswa jurusan Rekayasa Perangkat Lunak (RPL) di SMKN 2 Guguak yang fokus mendalami pengembangan web dengan PHP dan Laravel. Saya mulai tertarik dengan pemrograman saat mencoba membangun sistem untuk kebutuhan sekolah sendiri, seperti aplikasi konseling siswa dan e-voting OSIS.',
-		'Dalam mengerjakan proyek, saya terbiasa merapikan struktur database, membuat alur CRUD dan autentikasi yang jelas, serta menjaga tampilan tetap ringan dan mudah digunakan. Saat ini saya terus mengasah kemampuan backend Laravel dan frontend modern untuk siap terjun ke dunia kerja maupun magang.',
+		"I'm Adit Akhbar, a Software Engineering (RPL) student at SMKN 2 Guguak focused on web development with PHP and Laravel. I got into programming by building practical systems for my school, such as an online student counseling platform and an OSIS e-voting app.",
+		"When building projects, I focus on structuring clean databases, implementing clear CRUD and authentication flows, and keeping interfaces lightweight and easy to use. I'm continuously sharpening my Laravel backend and modern frontend skills to work professionally as a Web Developer.",
 	],
 	// TODO: fakta singkat yang ditampilkan sebagai list di sisi About.
 	// Belum punya pengalaman kerja itu tidak masalah — tampilkan status & kesiapan kamu apa adanya,
 	// jangan mengarang angka pengalaman/jumlah proyek yang tidak benar.
 	facts: [
-		{ label: 'Status', value: 'Fresh graduate SMK RPL' },
-		{ label: 'Proyek dibuat', value: '2 aplikasi Laravel' },
-		{ label: 'Berbasis di', value: 'Indonesia' },
-		{ label: 'Ketersediaan', value: 'Terbuka untuk magang & pekerjaan pertama' },
+		{ label: 'Status', value: 'Software Engineering Student (Intern)' },
+		{ label: 'Projects built', value: '3 web applications' },
+		{ label: 'Based in', value: 'Indonesia' },
+		{ label: 'Availability', value: 'Open to Web Developer roles' },
 	],
 	// TODO: link ke file CV/resume kamu (taruh di /public, misal /cv.pdf)
 	resumeUrl: '/cv.pdf',
@@ -49,12 +49,12 @@ export type SkillGroup = {
 // TODO: sesuaikan lagi kalau ada yang kurang/lebih — ini disusun sesuai stack utama kamu: PHP & Laravel.
 export const skills: SkillGroup[] = [
 	{
-		category: 'Bahasa Pemrograman',
-		items: ['PHP', 'HTML', 'CSS', 'JavaScript'],
+		category: 'Languages',
+		items: ['PHP', 'HTML', 'CSS', 'JavaScript', 'TypeScript'],
 	},
 	{
-		category: 'Framework',
-		items: ['Laravel', 'Blade', 'Filament'],
+		category: 'Frameworks',
+		items: ['Laravel', 'Blade', 'Filament', 'Astro', 'Tailwind CSS'],
 	},
 	{
 		category: 'Database',
@@ -63,6 +63,10 @@ export const skills: SkillGroup[] = [
 	{
 		category: 'Tools',
 		items: ['Git & GitHub', 'Composer', 'VS Code'],
+	},
+	{
+		category: 'AI',
+		items: ['Prompt Engineering', 'Generative AI Tools', 'AI-Assisted Coding'],
 	},
 ];
 
@@ -79,19 +83,25 @@ export type Project = {
 // kalau proyeknya sudah pernah di-hosting (mis. di hosting sekolah / Railway / Hostinger).
 export const projects: Project[] = [
 	{
-		title: 'Sistem Bimbingan Konseling Online',
+		title: 'Online Student Counseling System',
 		description:
-			'Platform BK sekolah berbasis web: siswa bisa mengajukan sesi konseling, live chat dengan konselor, dan membaca artikel. Sisi admin dibangun dengan Filament untuk mengatur hak akses per peran, mencatat pelanggaran, mencetak surat panggilan ke PDF, dan melacak seluruh aktivitas lewat activity log.',
+			'A web-based school counseling platform where students can book counseling sessions, live chat with counselors, and read articles. The admin panel is built with Filament to manage role-based permissions, record student violations, export summon letters to PDF, and track all actions via an activity log.',
 		tags: ['Laravel', 'Filament', 'Spatie Permission', 'MySQL'],
 		repoUrl: 'https://github.com/aditakhbar/konseling',
 		featured: true,
 	},
 	{
-		title: 'E-Voting OSIS',
+		title: 'Student Council E-Voting',
 		description:
-			'Aplikasi pemilihan ketua OSIS berbasis web. Siswa login lalu memilih kandidat secara online, dan hasil suara otomatis tampil begitu masa pemilihan ditutup. Panel admin memakai Filament untuk mengelola data pemilihan, kandidat, kelas, dan siswa.',
+			'A web-based student council election app. Students log in to vote for candidates online, and results are automatically displayed once the voting period closes. The admin panel uses Filament to manage elections, candidates, classes, and student data.',
 		tags: ['Laravel', 'Filament', 'MySQL'],
 		repoUrl: 'https://github.com/aditakhbar/evoting-osis',
+	},
+	{
+		title: 'Personal Portfolio Website',
+		description:
+			'A responsive, fast-loading personal portfolio built with Astro and Tailwind CSS, featuring dark/light theme switching and clean section navigation.',
+		tags: ['Astro', 'Tailwind CSS', 'TypeScript'],
 	},
 ];
 
@@ -100,15 +110,16 @@ export type TimelineItem = {
 	title: string;
 	place: string;
 	description: string;
+	image?: string;
 };
 
 // TODO: isi riwayat pendidikan kamu
 export const education: TimelineItem[] = [
 	{
-		period: '2024 — Sekarang',
-		title: 'SMK — Rekayasa Perangkat Lunak (RPL)',
+		period: '2024 — Present',
+		title: 'Vocational High School — Software Engineering (RPL)',
 		place: 'SMKN 2 Guguak',
-		description: 'Fokus pada pengembangan web menggunakan PHP, Laravel, dan dasar-dasar basis data serta pemrograman aplikasi.',
+		description: 'Focused on web development using PHP, Laravel, database fundamentals, and application programming.',
 	},
 ];
 
@@ -119,10 +130,10 @@ export const education: TimelineItem[] = [
 // bernama `experience` dengan bentuk yang sama dan tampilkan di komponen Education.astro.
 export const learning: TimelineItem[] = [
 	{
-		period: '2024',
-		title: 'Nama Kursus/Sertifikasi',
-		place: 'Nama Platform (mis. Dicoding, freeCodeCamp)',
-		description: 'Materi yang dipelajari dan skill yang didapat dari kursus ini.',
+		period: '2026',
+		title: 'AI Ready ASEAN — Certificate of Completion (12 Hours)',
+		place: 'ASEAN Foundation & Google.org (AIClassASEAN.org)',
+		description: 'Completed 15 AI literacy and application modules for the Educators track, covering Generative AI fundamentals, prompting techniques, AI ethics & data privacy, workplace productivity, and building basic AI-powered tools.',
 	},
 ];
 
@@ -137,16 +148,14 @@ export const contact = {
 	// TODO: lengkapi/hapus tautan sosial sesuai kebutuhan
 	socials: [
 		{ label: 'GitHub', url: 'https://github.com/aditakhbar', icon: 'github' },
-		{ label: 'LinkedIn', url: 'https://linkedin.com/in/username', icon: 'linkedin' },
-		{ label: 'Instagram', url: 'https://instagram.com/username', icon: 'instagram' },
 	] satisfies SocialLink[],
 };
 
 export const nav = [
-	{ label: 'Beranda', href: '#hero' },
-	{ label: 'Tentang', href: '#about' },
-	{ label: 'Skill', href: '#skills' },
-	{ label: 'Proyek', href: '#projects' },
-	{ label: 'Pendidikan', href: '#education' },
-	{ label: 'Kontak', href: '#contact' },
+	{ label: 'Home', href: '#hero' },
+	{ label: 'About', href: '#about' },
+	{ label: 'Skills', href: '#skills' },
+	{ label: 'Projects', href: '#projects' },
+	{ label: 'Education', href: '#education' },
+	{ label: 'Contact', href: '#contact' },
 ];
