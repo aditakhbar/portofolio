@@ -11,7 +11,7 @@ import { nav, site } from '../data/site';
 			{site.name.split(' ')[0]}<span class="text-[var(--color-accent)]">.</span>
 		</a>
 
-		<nav class="hidden items-center gap-8 md:flex" aria-label="Navigasi utama">
+		<nav class="hidden items-center gap-8 md:flex" aria-label="Main navigation">
 			{
 				nav.map((item) => (
 					<a
@@ -28,7 +28,7 @@ import { nav, site } from '../data/site';
 			<button
 				id="theme-toggle"
 				type="button"
-				aria-label="Ganti tema terang/gelap"
+				aria-label="Toggle light/dark theme"
 				class="grid h-9 w-9 place-items-center text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-accent)]"
 			>
 				<Icon name="sun" class="hidden h-4 w-4 dark:block" />
