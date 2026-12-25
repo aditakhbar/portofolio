@@ -11,13 +11,13 @@ export const site = {
 	// cari Laravel developer gampang cocokkan kamu. Ganti kalau nanti fokusnya berubah.
 	role: 'Web Developer',
 	// TODO: satu kalimat tagline yang muncul di hero — tulis dengan gaya bicaramu sendiri.
-	tagline: 'Software Engineering student building clean, reliable web applications with PHP and Laravel from scratch.',
+	tagline: 'Software Engineering student building clean, reliable web applications with PHP, Laravel, and modern web tools like JavaScript, Astro, and Tailwind CSS.',
 	// TODO: lokasi (opsional, boleh dikosongkan jadi '')
 	location: 'Indonesia',
 	// TODO: dipakai untuk <title>, meta description, dan Open Graph
 	seo: {
 		title: 'Adit Akhbar — Web Developer',
-		description: 'Portfolio of Adit Akhbar, a Software Engineering student focused on PHP & Laravel. View projects and get in touch.',
+		description: 'Portfolio of Adit Akhbar, a Software Engineering student focused on PHP, Laravel, and modern web development with JavaScript, Astro, and Tailwind CSS.',
 	},
 } as const;
 
@@ -25,8 +25,8 @@ export const about = {
 	// TODO: ganti dengan foto asli kamu, taruh file-nya di src/assets/ lalu import
 	photo: null as string | null,
 	paragraphs: [
-		"I'm Adit Akhbar, a Software Engineering (RPL) student at SMKN 2 Guguak focused on web development with PHP and Laravel. I got into programming by building practical systems for my school, such as an online student counseling platform and an OSIS e-voting app.",
-		"When building projects, I focus on structuring clean databases, implementing clear CRUD and authentication flows, and keeping interfaces lightweight and easy to use. I'm continuously sharpening my Laravel backend and modern frontend skills to work professionally as a Web Developer.",
+		"I'm Adit Akhbar, a Software Engineering (RPL) student at SMKN 2 Guguak focused on web development with PHP and Laravel, alongside foundational JavaScript, Astro, and Tailwind CSS. I got into programming by building practical systems for my school, such as an online student counseling platform and an OSIS e-voting app.",
+		"When building projects, I focus on structuring clean databases, implementing clear CRUD and authentication flows, and keeping interfaces lightweight and easy to use. I'm continuously sharpening both my Laravel backend and frontend skills to work professionally as a Web Developer.",
 	],
 	// TODO: fakta singkat yang ditampilkan sebagai list di sisi About.
 	// Belum punya pengalaman kerja itu tidak masalah — tampilkan status & kesiapan kamu apa adanya,
