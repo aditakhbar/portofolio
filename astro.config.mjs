@@ -7,11 +7,7 @@ import vercel from '@astrojs/vercel';
 export default defineConfig({
 	// TODO: ganti dengan domain asli kamu sebelum deploy (dipakai untuk sitemap/OG/canonical URL)
 	site: 'https://portofolio-aditakhbar.vercel.app',
-	adapter: vercel(),
 	vite: {
 		plugins: [tailwindcss()],
-		ssr: {
-			noExternal: true,
-		},
 	},
 });

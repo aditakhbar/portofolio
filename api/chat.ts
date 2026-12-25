@@ -1,8 +1,5 @@
-import type { APIRoute } from 'astro';
 import { GoogleGenAI } from '@google/genai';
-import { site, about, skills, projects } from '../../data/site';
-
-export const prerender = false;
+import { site, about, skills, projects } from '../src/data/site';
 
 const PORTFOLIO_CONTEXT = `
 You are the AI Portfolio Assistant for ${site.name} (${site.role}, based in ${site.location}).
@@ -22,8 +19,8 @@ Projects:
 ${projects.map((p) => `- ${p.title}: ${p.description} (Tags: ${p.tags.join(', ')})`).join('\n')}
 `.trim();
 
-export const POST: APIRoute = async ({ request }) => {
-	const apiKey = import.meta.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY;
+export async function POST(request: Request) {
+	const apiKey = process.env.GEMINI_API_KEY;
 	if (!apiKey) {
 		return new Response(
 			JSON.stringify({ error: 'GEMINI_API_KEY is not configured on the server.' }),
@@ -74,4 +71,4 @@ export const POST: APIRoute = async ({ request }) => {
 			headers: { 'Content-Type': 'application/json' },
 		});
 	}
-};
+}
