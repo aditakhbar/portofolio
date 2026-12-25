@@ -26,7 +26,19 @@ Projects:
 - Online Student Counseling System: A web-based school counseling platform where students can book counseling sessions, live chat with counselors, and read articles. The admin panel is built with Filament to manage role-based permissions, record student violations, export summon letters to PDF, and track all actions via an activity log. (Tags: Laravel, Filament, Spatie Permission, MySQL)
 - Student Council E-Voting: A web-based student council election app. Students log in to vote for candidates online, and results are automatically displayed once the voting period closes. The admin panel uses Filament to manage elections, candidates, classes, and student data. (Tags: Laravel, Filament, MySQL)
 - Personal Portfolio Website: A responsive, fast-loading personal portfolio built with Astro and Tailwind CSS, featuring dark/light theme switching and clean section navigation. (Tags: Astro, Tailwind CSS, TypeScript)
+
+Education:
+- 2024 — Present: Vocational High School — Software Engineering (RPL), SMKN 2 Guguak. Focused on web development using PHP, Laravel, database fundamentals, and application programming.
+
+Certifications & Learning:
+- 2026: AI Ready ASEAN — Certificate of Completion (12 Hours), ASEAN Foundation & Google.org (AIClassASEAN.org). Completed 15 AI literacy and application modules covering Generative AI fundamentals, prompting techniques, AI ethics & data privacy, workplace productivity, and building basic AI-powered tools.
+
+Contact:
+- Email: aditakhbar01@gmail.com
+- GitHub: https://github.com/aditakhbar
 `.trim();
+
+const MAX_MESSAGE_LENGTH = 500;
 
 export async function POST(request: Request) {
 	const apiKey = process.env.GEMINI_API_KEY;
@@ -47,13 +59,24 @@ export async function POST(request: Request) {
 		});
 	}
 
-	const message = body.message?.trim();
+	const message = typeof body.message === 'string' ? body.message.trim() : '';
 	if (!message) {
 		return new Response(JSON.stringify({ error: 'Message is required.' }), {
 			status: 400,
 			headers: { 'Content-Type': 'application/json' },
 		});
 	}
+	if (message.length > MAX_MESSAGE_LENGTH) {
+		return new Response(
+			JSON.stringify({ error: `Message is too long (max ${MAX_MESSAGE_LENGTH} characters).` }),
+			{ status: 400, headers: { 'Content-Type': 'application/json' } }
+		);
+	}
+
+	const previousInteractionId =
+		typeof body.previousInteractionId === 'string' && body.previousInteractionId.trim()
+			? body.previousInteractionId.trim()
+			: undefined;
 
 	try {
 		const client = new GoogleGenAI({ apiKey });
@@ -61,9 +84,7 @@ export async function POST(request: Request) {
 			model: 'gemini-4-hydrogen',
 			system_instruction: PORTFOLIO_CONTEXT,
 			input: message,
-			...(body.previousInteractionId
-				? { previous_interaction_id: body.previousInteractionId }
-				: {}),
+			...(previousInteractionId ? { previous_interaction_id: previousInteractionId } : {}),
 		});
 
 		return new Response(
@@ -74,10 +95,10 @@ export async function POST(request: Request) {
 			{ status: 200, headers: { 'Content-Type': 'application/json' } }
 		);
 	} catch (err) {
-		const msg = err instanceof Error ? err.message : 'Failed to reach Gemini API.';
-		return new Response(JSON.stringify({ error: msg }), {
-			status: 500,
-			headers: { 'Content-Type': 'application/json' },
-		});
+		console.error('Gemini API error:', err);
+		return new Response(
+			JSON.stringify({ error: 'Sorry, the assistant is temporarily unavailable.' }),
+			{ status: 500, headers: { 'Content-Type': 'application/json' } }
+		);
 	}
 }

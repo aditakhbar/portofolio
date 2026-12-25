@@ -1,5 +1,7 @@
 ---
 import { site } from '../data/site';
+
+const firstName = site.name.split(' ')[0];
 ---
 
 <div id="ai-assistant-root" class="fixed right-5 bottom-5 z-50">
@@ -19,7 +21,7 @@ import { site } from '../data/site';
 	<section
 		id="ai-chat-panel"
 		aria-label={`AI Assistant for ${site.name}`}
-		class="hidden fixed right-5 bottom-20 z-50 flex h-[28rem] w-[min(22rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] shadow-2xl"
+		class="hidden fixed right-5 bottom-20 z-50 h-[28rem] w-[min(22rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] shadow-2xl"
 	>
 		<header class="flex items-center justify-between border-b border-[var(--color-border)] bg-[var(--color-bg-soft)] px-4 py-3">
 			<div>
@@ -46,13 +48,13 @@ import { site } from '../data/site';
 			</div>
 			<div id="ai-suggestions" class="flex flex-wrap gap-1.5">
 				<button type="button" class="ai-chip rounded-full border border-[var(--color-border)] px-2.5 py-1 text-xs text-[var(--color-text-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-text)]">
-					What projects has Adit built?
+					What projects has {firstName} built?
 				</button>
 				<button type="button" class="ai-chip rounded-full border border-[var(--color-border)] px-2.5 py-1 text-xs text-[var(--color-text-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-text)]">
-					What is Adit's tech stack?
+					What is {firstName}'s tech stack?
 				</button>
 				<button type="button" class="ai-chip rounded-full border border-[var(--color-border)] px-2.5 py-1 text-xs text-[var(--color-text-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-text)]">
-					Is Adit available for work?
+					Is {firstName} available for work?
 				</button>
 			</div>
 		</div>
@@ -87,9 +89,11 @@ import { site } from '../data/site';
 	const suggestionsEl = document.getElementById('ai-suggestions');
 
 	let previousInteractionId: string | undefined;
+	let isSending = false;
 
 	function setOpen(open: boolean) {
 		panel?.classList.toggle('hidden', !open);
+		panel?.classList.toggle('flex', open);
 		toggleBtn?.setAttribute('aria-expanded', String(open));
 		if (open) input?.focus();
 	}
@@ -115,11 +119,13 @@ import { site } from '../data/site';
 
 	async function sendMessage(text: string) {
 		const trimmed = text.trim();
-		if (!trimmed || !sendBtn || !input) return;
+		if (!trimmed || !sendBtn || !input || isSending) return;
 
+		isSending = true;
 		suggestionsEl?.remove();
 		appendBubble(trimmed, 'user');
 		input.value = '';
+		input.disabled = true;
 		sendBtn.disabled = true;
 
 		const thinking = appendBubble('Thinking...', 'assistant');
@@ -133,19 +139,24 @@ import { site } from '../data/site';
 					previousInteractionId,
 				}),
 			});
-			const data = await res.json();
+			const isJson = res.headers.get('content-type')?.includes('application/json');
+			const data = isJson ? await res.json() : null;
 			thinking?.remove();
 
 			if (!res.ok) {
-				appendBubble(data.error || 'Something went wrong.', 'error');
-			} else {
+				appendBubble(data?.error || 'Something went wrong.', 'error');
+			} else if (data?.reply) {
 				previousInteractionId = data.interactionId;
 				appendBubble(data.reply, 'assistant');
+			} else {
+				appendBubble('Unexpected response from server.', 'error');
 			}
 		} catch {
 			thinking?.remove();
 			appendBubble('Network error. Please try again.', 'error');
 		} finally {
+			isSending = false;
+			input.disabled = false;
 			sendBtn.disabled = false;
 			input.focus();
 		}
@@ -157,6 +168,13 @@ import { site } from '../data/site';
 	});
 
 	closeBtn?.addEventListener('click', () => setOpen(false));
+
+	document.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape' && toggleBtn?.getAttribute('aria-expanded') === 'true') {
+			setOpen(false);
+			toggleBtn.focus();
+		}
+	});
 
 	form?.addEventListener('submit', (e) => {
 		e.preventDefault();
