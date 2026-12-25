@@ -39,8 +39,69 @@ Contact:
 `.trim();
 
 const MAX_MESSAGE_LENGTH = 500;
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const RATE_LIMIT_MAX_REQUESTS = 15;
+const RATE_LIMIT_MAX_ENTRIES = 500;
+const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
+
+function checkRateLimit(ip: string): { limited: boolean; retryAfterSec: number } {
+	const now = Date.now();
+	if (rateLimitMap.size > RATE_LIMIT_MAX_ENTRIES) {
+		for (const [key, value] of rateLimitMap) {
+			if (now > value.resetAt) rateLimitMap.delete(key);
+		}
+	}
+
+	const entry = rateLimitMap.get(ip);
+	if (!entry || now > entry.resetAt) {
+		rateLimitMap.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+		return { limited: false, retryAfterSec: 0 };
+	}
+
+	entry.count += 1;
+	if (entry.count > RATE_LIMIT_MAX_REQUESTS) {
+		const retryAfterSec = Math.max(1, Math.ceil((entry.resetAt - now) / 1000));
+		return { limited: true, retryAfterSec };
+	}
+	return { limited: false, retryAfterSec: 0 };
+}
+
+function isAllowedOrigin(request: Request): boolean {
+	const origin = request.headers.get('origin');
+	if (!origin) return true;
+	const host = request.headers.get('host');
+	if (!host) return false;
+	try {
+		return new URL(origin).host === host;
+	} catch {
+		return false;
+	}
+}
 
 export async function POST(request: Request) {
+	if (!isAllowedOrigin(request)) {
+		return new Response(JSON.stringify({ error: 'Forbidden origin.' }), {
+			status: 403,
+			headers: { 'Content-Type': 'application/json' },
+		});
+	}
+
+	const clientIp =
+		request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+	const rateLimit = checkRateLimit(clientIp);
+	if (rateLimit.limited) {
+		return new Response(
+			JSON.stringify({ error: 'Too many requests. Please wait a minute and try again.' }),
+			{
+				status: 429,
+				headers: {
+					'Content-Type': 'application/json',
+					'Retry-After': String(rateLimit.retryAfterSec),
+				},
+			}
+		);
+	}
+
 	const apiKey = process.env.GEMINI_API_KEY;
 	if (!apiKey) {
 		return new Response(
@@ -49,9 +110,16 @@ export async function POST(request: Request) {
 		);
 	}
 
-	let body: { message?: string; previousInteractionId?: string };
+	let body: { message?: unknown; previousInteractionId?: unknown };
 	try {
-		body = await request.json();
+		const parsed: unknown = await request.json();
+		if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+			return new Response(JSON.stringify({ error: 'Invalid JSON body.' }), {
+				status: 400,
+				headers: { 'Content-Type': 'application/json' },
+			});
+		}
+		body = parsed as { message?: unknown; previousInteractionId?: unknown };
 	} catch {
 		return new Response(JSON.stringify({ error: 'Invalid JSON body.' }), {
 			status: 400,

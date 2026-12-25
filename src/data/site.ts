@@ -6,15 +6,9 @@
 
 export const site = {
 	name: 'Adit Akhbar',
-	// TODO: gelar/peran profesional. Karena stack utama kamu Laravel & PHP, judul yang spesifik
-	// ("Junior Laravel Developer") lebih menjual daripada "Web Developer" generik — recruiter yang
-	// cari Laravel developer gampang cocokkan kamu. Ganti kalau nanti fokusnya berubah.
 	role: 'Web Developer',
-	// TODO: satu kalimat tagline yang muncul di hero — tulis dengan gaya bicaramu sendiri.
 	tagline: 'Software Engineering student building clean, reliable web applications with PHP, Laravel, and modern web tools like JavaScript, Astro, and Tailwind CSS.',
-	// TODO: lokasi (opsional, boleh dikosongkan jadi '')
 	location: 'Indonesia',
-	// TODO: dipakai untuk <title>, meta description, dan Open Graph
 	seo: {
 		title: 'Adit Akhbar — Web Developer',
 		description: 'Portfolio of Adit Akhbar, a Software Engineering student focused on PHP, Laravel, and modern web development with JavaScript, Astro, and Tailwind CSS.',
@@ -22,22 +16,17 @@ export const site = {
 } as const;
 
 export const about = {
-	// TODO: ganti dengan foto asli kamu, taruh file-nya di src/assets/ lalu import
 	photo: null as string | null,
 	paragraphs: [
 		"I'm Adit Akhbar, a Software Engineering (RPL) student at SMKN 2 Guguak focused on web development with PHP and Laravel, alongside foundational JavaScript, Astro, and Tailwind CSS. I got into programming by building practical systems for my school, such as an online student counseling platform and an OSIS e-voting app.",
 		"When building projects, I focus on structuring clean databases, implementing clear CRUD and authentication flows, and keeping interfaces lightweight and easy to use. I'm continuously sharpening both my Laravel backend and frontend skills to work professionally as a Web Developer.",
 	],
-	// TODO: fakta singkat yang ditampilkan sebagai list di sisi About.
-	// Belum punya pengalaman kerja itu tidak masalah — tampilkan status & kesiapan kamu apa adanya,
-	// jangan mengarang angka pengalaman/jumlah proyek yang tidak benar.
 	facts: [
 		{ label: 'Status', value: 'Software Engineering Student (Intern)' },
 		{ label: 'Projects built', value: '3 web applications' },
 		{ label: 'Based in', value: 'Indonesia' },
 		{ label: 'Availability', value: 'Open to Web Developer roles' },
 	],
-	// TODO: link ke file CV/resume kamu (taruh di /public, misal /cv.pdf)
 	resumeUrl: '/cv.pdf',
 };
 
@@ -46,7 +35,6 @@ export type SkillGroup = {
 	items: string[];
 };
 
-// TODO: sesuaikan lagi kalau ada yang kurang/lebih — ini disusun sesuai stack utama kamu: PHP & Laravel.
 export const skills: SkillGroup[] = [
 	{
 		category: 'Languages',
@@ -79,8 +67,6 @@ export type Project = {
 	featured?: boolean;
 };
 
-// Diambil dari repo asli di github.com/fyntrastack — cek lagi deskripsinya, dan isi demoUrl
-// kalau proyeknya sudah pernah di-hosting (mis. di hosting sekolah / Railway / Hostinger).
 export const projects: Project[] = [
 	{
 		title: 'Online Student Counseling System',
@@ -114,7 +100,6 @@ export type TimelineItem = {
 	image?: string;
 };
 
-// TODO: isi riwayat pendidikan kamu
 export const education: TimelineItem[] = [
 	{
 		period: '2024 — Present',
@@ -124,11 +109,6 @@ export const education: TimelineItem[] = [
 	},
 ];
 
-// Belum punya pengalaman kerja/PKL itu wajar untuk fresh graduate — bagian ini menggantikannya
-// dengan bukti bahwa kamu aktif belajar sendiri: kursus online, sertifikat, bootcamp, atau workshop.
-// TODO: isi dengan kursus/sertifikasi yang benar-benar kamu selesaikan (Dicoding, freeCodeCamp,
-// YouTube course terstruktur, dsb). Kalau nanti sudah PKL atau kerja pertama, tambahkan array baru
-// bernama `experience` dengan bentuk yang sama dan tampilkan di komponen Education.astro.
 export const learning: TimelineItem[] = [
 	{
 		period: '2026',
@@ -146,7 +126,6 @@ export type SocialLink = {
 
 export const contact = {
 	email: 'aditakhbar01@gmail.com',
-	// TODO: lengkapi/hapus tautan sosial sesuai kebutuhan
 	socials: [
 		{ label: 'GitHub', url: 'https://github.com/aditakhbar', icon: 'github' },
 	] satisfies SocialLink[],

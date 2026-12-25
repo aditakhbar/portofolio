@@ -42,7 +42,7 @@ const firstName = site.name.split(' ')[0];
 			</button>
 		</header>
 
-		<div id="ai-messages" class="flex-1 space-y-3 overflow-y-auto p-4 text-sm">
+		<div id="ai-messages" aria-live="polite" class="flex-1 space-y-3 overflow-y-auto p-4 text-sm">
 			<div class="rounded-xl bg-[var(--color-bg-soft)] p-3 text-[var(--color-text)]">
 				Hi! Ask me anything about {site.name}'s projects, skills, or availability.
 			</div>
@@ -63,6 +63,8 @@ const firstName = site.name.split(' ')[0];
 			<input
 				id="ai-chat-input"
 				type="text"
+				maxlength="500"
+				aria-label="Ask the AI assistant a question"
 				placeholder="Ask about skills, projects..."
 				autocomplete="off"
 				class="flex-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-soft)] px-3 py-2 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent)] focus:outline-none"
