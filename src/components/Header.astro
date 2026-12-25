@@ -51,7 +51,7 @@ import { nav, site } from '../data/site';
 
 	<nav
 		id="mobile-nav"
-		aria-label="Navigasi mobile"
+		aria-label="Mobile navigation"
 		class="hidden flex-col gap-1 border-t border-[var(--color-border)] px-6 py-4 md:hidden"
 	>
 		{
@@ -82,22 +82,33 @@ import { nav, site } from '../data/site';
 		const iconOpen = document.getElementById('menu-icon-open');
 		const iconClose = document.getElementById('menu-icon-close');
 
+		function closeMobileMenu() {
+			mobileNav?.classList.add('hidden');
+			mobileNav?.classList.remove('flex');
+			menuToggle?.setAttribute('aria-expanded', 'false');
+			menuToggle?.setAttribute('aria-label', 'Open menu');
+			iconOpen?.classList.remove('hidden');
+			iconClose?.classList.add('hidden');
+		}
+
 		menuToggle?.addEventListener('click', () => {
 			const isOpen = mobileNav?.classList.toggle('flex');
 			mobileNav?.classList.toggle('hidden');
 			menuToggle.setAttribute('aria-expanded', String(!!isOpen));
+			menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
 			iconOpen?.classList.toggle('hidden');
 			iconClose?.classList.toggle('hidden');
 		});
 
 		mobileNav?.querySelectorAll('a').forEach((link) => {
-			link.addEventListener('click', () => {
-				mobileNav.classList.add('hidden');
-				mobileNav.classList.remove('flex');
-				menuToggle?.setAttribute('aria-expanded', 'false');
-				iconOpen?.classList.remove('hidden');
-				iconClose?.classList.add('hidden');
-			});
+			link.addEventListener('click', closeMobileMenu);
+		});
+
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') {
+				closeMobileMenu();
+				menuToggle.focus();
+			}
 		});
 	})();
 </script>
